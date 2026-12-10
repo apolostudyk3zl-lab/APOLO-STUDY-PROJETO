@@ -7,88 +7,195 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #0b0b14;
-      color: #fff7e6;
-      line-height: 1.6;
-      overflow-x: hidden;
+
+    /* MODO APOLO (claro, padrao) */
+    :root {
+      --fundo: #fff6e0;
+      --texto: #2b1a00;
+      --texto-suave: #6b5320;
+      --destaque1: #ffb800;
+      --destaque2: #ff6a00;
+      --card-fundo: rgba(255, 255, 255, 0.65);
+      --card-borda: rgba(255, 150, 0, 0.35);
+      --luz1: #ffd000;
+      --luz2: #ff7a00;
+      --luz3: #ff2e63;
+      --astro-brilho: rgba(255, 184, 0, 0.55);
+      --astro-brilho2: rgba(255, 90, 31, 0.35);
     }
 
-    /* Circulos de luz flutuando no fundo */
+    /* MODO ARTEMIS (escuro) */
+    body.artemis {
+      --fundo: #070b1a;
+      --texto: #eaf0ff;
+      --texto-suave: #a9b6d6;
+      --destaque1: #cfd8ff;
+      --destaque2: #5b7cff;
+      --card-fundo: rgba(255, 255, 255, 0.05);
+      --card-borda: rgba(150, 175, 255, 0.3);
+      --luz1: #5b7cff;
+      --luz2: #9b5cff;
+      --luz3: #2ec4ff;
+      --astro-brilho: rgba(190, 205, 255, 0.5);
+      --astro-brilho2: rgba(91, 124, 255, 0.35);
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.6s, color 0.6s;
+    }
+
+    /* Circulos de luz flutuando */
     .luz {
       position: fixed;
       border-radius: 50%;
       filter: blur(80px);
-      opacity: 0.35;
+      opacity: 0.4;
       z-index: 0;
       animation: flutuar 12s ease-in-out infinite;
+      transition: background 0.6s;
     }
-    .luz1 { width: 420px; height: 420px; background: #ffb800; top: -100px; left: -100px; }
-    .luz2 { width: 360px; height: 360px; background: #ff5a1f; top: 40%; right: -120px; animation-delay: 3s; }
-    .luz3 { width: 300px; height: 300px; background: #ff2e63; bottom: -80px; left: 30%; animation-delay: 6s; }
+    .luz1 { width: 420px; height: 420px; background: var(--luz1); top: -100px; left: -100px; }
+    .luz2 { width: 360px; height: 360px; background: var(--luz2); top: 40%; right: -120px; animation-delay: 3s; }
+    .luz3 { width: 300px; height: 300px; background: var(--luz3); bottom: -80px; left: 30%; animation-delay: 6s; }
     @keyframes flutuar {
       0%, 100% { transform: translateY(0) translateX(0); }
       50% { transform: translateY(-40px) translateX(30px); }
     }
 
-    header, section, footer { position: relative; z-index: 1; }
+    /* O hero fica SEM z-index de proposito, para a imagem se misturar com o fundo */
+    header, .recursos, footer { position: relative; z-index: 1; }
+    .hero { position: relative; }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       padding: 22px 8%;
     }
     .logo {
       font-size: 1.7rem;
       font-weight: 800;
-      background: linear-gradient(90deg, #ffd000, #ff7a00);
+      background: linear-gradient(90deg, var(--destaque1), var(--destaque2));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-    nav a {
-      color: #ffe9b3;
+    .menu { display: flex; align-items: center; gap: 22px; }
+    .menu a {
+      color: var(--texto-suave);
       text-decoration: none;
-      margin-left: 26px;
       font-weight: 500;
       transition: color 0.2s;
     }
-    nav a:hover { color: #ffd000; }
+    .menu a:hover { color: var(--destaque2); }
 
-    .hero {
-      text-align: center;
-      padding: 90px 8% 80px;
+    /* Marca: logo AS + nome */
+    .marca { display: flex; align-items: center; gap: 12px; }
+    .logo-icone {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: visible;
+      background: none;
+      box-shadow: none;
+      flex-shrink: 0;
+    }
+    .logo-icone img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(1.8);
+      filter: drop-shadow(0 1px 2px rgba(90, 45, 0, 0.45));
+    }
+
+    /* Botao do modo Artemis */
+    #modo {
+      border: 2px solid var(--destaque2);
+      background: transparent;
+      color: var(--texto);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+    #modo:hover { transform: scale(1.06); background: var(--card-fundo); }
+
+    .hero { text-align: center; padding: 30px 8% 80px; }
+
+    /* Emblema: desenho do arco e flecha com o brilho do sol/lua atras */
+    .emblema {
+      position: relative;
+      width: min(340px, 78vw);
+      margin: 0 auto 10px;
+    }
+    .emblema img {
+      display: block;
+      width: 100%;
+      height: auto;
+      position: relative;
+      z-index: 2;
+      mix-blend-mode: multiply; /* tira o fundo branco no modo Apolo */
+    }
+    body.artemis .emblema img {
+      filter: invert(1);        /* linhas viram brancas */
+      mix-blend-mode: screen;   /* tira o fundo (agora preto) no modo Artemis */
+    }
+
+    /* Sol e Lua: ficam atras da lua/estrela do desenho */
+    .astro {
+      position: absolute;
+      width: 19%;
+      aspect-ratio: 1 / 1;
+      left: 41.5%;
+      top: 13.5%;
+      z-index: 1;
+      animation: pulsar 4s ease-in-out infinite;
+      transition: opacity 0.6s;
+    }
+    body.artemis .astro { opacity: 0.6; }
+    .sol, .lua {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      transition: opacity 0.6s, transform 0.6s;
     }
     .sol {
-      width: 130px;
-      height: 130px;
-      margin: 0 auto 28px;
-      border-radius: 50%;
       background: radial-gradient(circle, #fff3b0 0%, #ffd000 45%, #ff7a00 100%);
-      box-shadow: 0 0 60px 20px rgba(255, 184, 0, 0.55), 0 0 140px 50px rgba(255, 90, 31, 0.35);
-      animation: pulsar 4s ease-in-out infinite;
+      box-shadow: 0 0 40px 14px var(--astro-brilho), 0 0 110px 40px var(--astro-brilho2);
     }
+    .lua {
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #dfe6ff 40%, #9fb0e8 100%);
+      box-shadow: 0 0 40px 14px var(--astro-brilho), 0 0 110px 40px var(--astro-brilho2);
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    body.artemis .sol { opacity: 0; transform: scale(0.6); }
+    body.artemis .lua { opacity: 1; transform: scale(1); }
     @keyframes pulsar {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
+      50% { transform: scale(1.1); }
     }
-    .hero h1 {
-      font-size: 3.2rem;
-      font-weight: 800;
-      margin-bottom: 18px;
-      line-height: 1.15;
-    }
+
+    .hero h1 { font-size: 3.2rem; font-weight: 800; margin-bottom: 18px; line-height: 1.15; }
     .hero h1 span {
-      background: linear-gradient(90deg, #ffd000, #ff5a1f);
+      background: linear-gradient(90deg, var(--destaque1), var(--destaque2));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
     .hero p {
       font-size: 1.2rem;
-      color: #d9c9a3;
+      color: var(--texto-suave);
       max-width: 620px;
       margin: 0 auto 36px;
     }
@@ -104,15 +211,13 @@
     }
     .botoes a:hover { transform: translateY(-4px) scale(1.04); }
     .primario {
-      background: linear-gradient(90deg, #ffd000, #ff7a00);
+      background: linear-gradient(90deg, var(--destaque1), var(--destaque2));
       color: #1a1100;
-      box-shadow: 0 0 25px rgba(255, 150, 0, 0.6);
+      box-shadow: 0 0 25px var(--astro-brilho);
     }
-    .secundario {
-      border: 2px solid #ff7a00;
-      color: #ffb800;
-    }
-    .secundario:hover { background: rgba(255, 122, 0, 0.15); }
+    body.artemis .primario { color: #070b1a; }
+    .secundario { border: 2px solid var(--destaque2); color: var(--destaque2); }
+    .secundario:hover { background: var(--card-fundo); }
 
     .recursos {
       display: grid;
@@ -121,32 +226,69 @@
       padding: 50px 8% 80px;
     }
     .card {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--card-fundo);
       backdrop-filter: blur(10px);
       padding: 34px;
       border-radius: 20px;
-      border: 1px solid rgba(255, 184, 0, 0.25);
+      border: 1px solid var(--card-borda);
       transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
     .card:hover {
       transform: translateY(-10px) rotate(-1deg);
-      border-color: #ffb800;
-      box-shadow: 0 15px 40px rgba(255, 122, 0, 0.3);
+      border-color: var(--destaque2);
+      box-shadow: 0 15px 40px var(--astro-brilho2);
     }
-    .card .icone { font-size: 2.4rem; margin-bottom: 12px; }
-    .card h3 { color: #ffd000; margin-bottom: 10px; font-size: 1.35rem; }
-    .card p { color: #d9c9a3; }
+
+    /* Icones em linha (no lugar dos emojis) */
+    .icone {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, var(--astro-brilho2), transparent 70%);
+    }
+    .icone svg {
+      width: 34px;
+      height: 34px;
+      stroke: var(--destaque2);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .card h3 { color: var(--destaque2); margin-bottom: 10px; font-size: 1.35rem; }
+    .card p { color: var(--texto-suave); }
 
     footer {
       text-align: center;
       padding: 30px;
-      color: #a89870;
-      border-top: 1px solid rgba(255, 184, 0, 0.15);
+      color: var(--texto-suave);
+      border-top: 1px solid var(--card-borda);
     }
+
+    /* Aviso do modo */
+    #aviso {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: linear-gradient(90deg, var(--destaque1), var(--destaque2));
+      color: #070b1a;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      z-index: 10;
+      opacity: 0;
+      transition: transform 0.5s, opacity 0.5s;
+    }
+    #aviso.mostrar { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     @media (max-width: 600px) {
       .hero h1 { font-size: 2.2rem; }
-      nav a { margin-left: 14px; }
+      .menu { gap: 14px; }
     }
   </style>
 </head>
@@ -157,16 +299,27 @@
   <div class="luz luz3"></div>
 
   <header>
-    <div class="logo">Apolo Study</div>
-    <nav>
+    <div class="marca">
+      <span class="logo-icone"><img src="logo.png" alt="Logo Apolo Study"></span>
+      <div class="logo">Apolo Study</div>
+    </div>
+    <div class="menu">
       <a href="#metas">Metas</a>
       <a href="#comunidade">Comunidade</a>
       <a href="#entrar">Entrar</a>
-    </nav>
+      <button id="modo" type="button">Modo Artemis</button>
+    </div>
   </header>
 
   <section class="hero">
-    <div class="sol"></div>
+    <div class="emblema">
+      <div class="astro">
+        <div class="sol"></div>
+        <div class="lua"></div>
+      </div>
+      <!-- A imagem precisa estar na mesma pasta do index.html -->
+      <img src="apolo.jpeg" alt="Arco e flecha de Apolo com sol e lua">
+    </div>
     <h1>Estude com <span>foco</span>,<br>brilhe com <span>parceiros</span></h1>
     <p>Organize suas metas e cronogramas de estudo e conecte-se com uma comunidade de estudantes que querem chegar longe.</p>
     <div class="botoes">
@@ -177,17 +330,23 @@
 
   <section class="recursos">
     <div class="card" id="metas">
-      <div class="icone">🎯</div>
+      <div class="icone">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+      </div>
       <h3>Metas e Cronogramas</h3>
       <p>Defina objetivos, monte seu cronograma de estudos e acompanhe seu progresso dia a dia.</p>
     </div>
     <div class="card" id="comunidade">
-      <div class="icone">🔥</div>
+      <div class="icone">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/></svg>
+      </div>
       <h3>Comunidade de Estudantes</h3>
       <p>Troque experiências, encontre parceiros de estudo e mantenha a motivação lá em cima.</p>
     </div>
     <div class="card">
-      <div class="icone">🚀</div>
+      <div class="icone">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 9.5l-4.2 3.9L17 19l-5-3-5 3 1.2-5.6L4 9.5l5.6-.9z"/></svg>
+      </div>
       <h3>Em breve</h3>
       <p>Inteligência artificial, resumos, desafios, ranking e muito mais estão a caminho.</p>
     </div>
@@ -196,6 +355,40 @@
   <footer>
     <p>&copy; 2026 Apolo Study. Todos os direitos reservados.</p>
   </footer>
+
+  <div id="aviso"></div>
+
+  <script>
+    var botao = document.getElementById('modo');
+    var aviso = document.getElementById('aviso');
+    var temporizador;
+
+    function mostrarAviso(texto) {
+      aviso.textContent = texto;
+      aviso.classList.add('mostrar');
+      clearTimeout(temporizador);
+      temporizador = setTimeout(function () {
+        aviso.classList.remove('mostrar');
+      }, 2200);
+    }
+
+    function aplicarModo(artemis, avisar) {
+      document.body.classList.toggle('artemis', artemis);
+      botao.textContent = artemis ? 'Modo Apolo' : 'Modo Artemis';
+      if (avisar) {
+        mostrarAviso(artemis ? 'Modo Artemis ativado' : 'Modo Apolo ativado');
+      }
+      try { localStorage.setItem('apolo-modo', artemis ? 'artemis' : 'apolo'); } catch (e) {}
+    }
+
+    botao.addEventListener('click', function () {
+      aplicarModo(!document.body.classList.contains('artemis'), true);
+    });
+
+    try {
+      if (localStorage.getItem('apolo-modo') === 'artemis') { aplicarModo(true, false); }
+    } catch (e) {}
+  </script>
 
 </body>
 </html>

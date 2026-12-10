@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apolo Study</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0b0b14;
+      color: #fff7e6;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Circulos de luz flutuando no fundo */
+    .luz {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      z-index: 0;
+      animation: flutuar 12s ease-in-out infinite;
+    }
+    .luz1 { width: 420px; height: 420px; background: #ffb800; top: -100px; left: -100px; }
+    .luz2 { width: 360px; height: 360px; background: #ff5a1f; top: 40%; right: -120px; animation-delay: 3s; }
+    .luz3 { width: 300px; height: 300px; background: #ff2e63; bottom: -80px; left: 30%; animation-delay: 6s; }
+    @keyframes flutuar {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-40px) translateX(30px); }
+    }
+
+    header, section, footer { position: relative; z-index: 1; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 8%;
+    }
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffd000, #ff7a00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    nav a {
+      color: #ffe9b3;
+      text-decoration: none;
+      margin-left: 26px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #ffd000; }
+
+    .hero {
+      text-align: center;
+      padding: 90px 8% 80px;
+    }
+    .sol {
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3b0 0%, #ffd000 45%, #ff7a00 100%);
+      box-shadow: 0 0 60px 20px rgba(255, 184, 0, 0.55), 0 0 140px 50px rgba(255, 90, 31, 0.35);
+      animation: pulsar 4s ease-in-out infinite;
+    }
+    @keyframes pulsar {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.15;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #ffd000, #ff5a1f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #d9c9a3;
+      max-width: 620px;
+      margin: 0 auto 36px;
+    }
+
+    .botoes a {
+      display: inline-block;
+      padding: 15px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      margin: 8px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .botoes a:hover { transform: translateY(-4px) scale(1.04); }
+    .primario {
+      background: linear-gradient(90deg, #ffd000, #ff7a00);
+      color: #1a1100;
+      box-shadow: 0 0 25px rgba(255, 150, 0, 0.6);
+    }
+    .secundario {
+      border: 2px solid #ff7a00;
+      color: #ffb800;
+    }
+    .secundario:hover { background: rgba(255, 122, 0, 0.15); }
+
+    .recursos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 26px;
+      padding: 50px 8% 80px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 34px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 184, 0, 0.25);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px) rotate(-1deg);
+      border-color: #ffb800;
+      box-shadow: 0 15px 40px rgba(255, 122, 0, 0.3);
+    }
+    .card .icone { font-size: 2.4rem; margin-bottom: 12px; }
+    .card h3 { color: #ffd000; margin-bottom: 10px; font-size: 1.35rem; }
+    .card p { color: #d9c9a3; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #a89870;
+      border-top: 1px solid rgba(255, 184, 0, 0.15);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.2rem; }
+      nav a { margin-left: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="luz luz1"></div>
+  <div class="luz luz2"></div>
+  <div class="luz luz3"></div>
+
+  <header>
+    <div class="logo">Apolo Study</div>
+    <nav>
+      <a href="#metas">Metas</a>
+      <a href="#comunidade">Comunidade</a>
+      <a href="#entrar">Entrar</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="sol"></div>
+    <h1>Estude com <span>foco</span>,<br>brilhe com <span>parceiros</span></h1>
+    <p>Organize suas metas e cronogramas de estudo e conecte-se com uma comunidade de estudantes que querem chegar longe.</p>
+    <div class="botoes">
+      <a href="#entrar" class="primario">Começar agora</a>
+      <a href="#metas" class="secundario">Saiba mais</a>
+    </div>
+  </section>
+
+  <section class="recursos">
+    <div class="card" id="metas">
+      <div class="icone">🎯</div>
+      <h3>Metas e Cronogramas</h3>
+      <p>Defina objetivos, monte seu cronograma de estudos e acompanhe seu progresso dia a dia.</p>
+    </div>
+    <div class="card" id="comunidade">
+      <div class="icone">🔥</div>
+      <h3>Comunidade de Estudantes</h3>
+      <p>Troque experiências, encontre parceiros de estudo e mantenha a motivação lá em cima.</p>
+    </div>
+    <div class="card">
+      <div class="icone">🚀</div>
+      <h3>Em breve</h3>
+      <p>Inteligência artificial, resumos, desafios, ranking e muito mais estão a caminho.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Apolo Study. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apolo Study</title>
+  <link rel="icon" type="image/png" href="logo-linhas.png">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -68,7 +69,8 @@
     }
 
     /* O hero fica SEM z-index de proposito, para a imagem se misturar com o fundo */
-    header, .recursos, footer { position: relative; z-index: 1; }
+    header { position: relative; }
+    .recursos, footer { position: relative; z-index: 1; }
     .hero { position: relative; }
 
     header {
@@ -99,8 +101,8 @@
     /* Marca: logo AS + nome */
     .marca { display: flex; align-items: center; gap: 12px; }
     .logo-icone {
-      width: 50px;
-      height: 50px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       overflow: visible;
       background: none;
@@ -113,11 +115,16 @@
       height: 100%;
       object-fit: contain;
       transform: scale(1.8);
-      filter: drop-shadow(0 1px 2px rgba(90, 45, 0, 0.45));
+      mix-blend-mode: multiply;
+      filter: brightness(0.85) contrast(1.6);
+    }
+    body.artemis .logo-icone img {
+      filter: invert(1) brightness(1.25) contrast(1.4);
+      mix-blend-mode: screen;
     }
 
     /* Botao do modo Artemis */
-    #modo {
+    #modo, #modo-painel {
       border: 2px solid var(--destaque2);
       background: transparent;
       color: var(--texto);
@@ -128,7 +135,7 @@
       font-size: 0.95rem;
       transition: transform 0.2s, background 0.2s;
     }
-    #modo:hover { transform: scale(1.06); background: var(--card-fundo); }
+    #modo:hover, #modo-painel:hover { transform: scale(1.06); background: var(--card-fundo); }
 
     .hero { text-align: center; padding: 30px 8% 80px; }
 
@@ -233,6 +240,7 @@
       border: 1px solid var(--card-borda);
       transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
+    .card.clicavel { cursor: pointer; }
     .card:hover {
       transform: translateY(-10px) rotate(-1deg);
       border-color: var(--destaque2);
@@ -269,6 +277,282 @@
       border-top: 1px solid var(--card-borda);
     }
 
+    /* ===== Tela inteira: Como funciona ===== */
+    #como {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      overflow-y: auto;
+      background: radial-gradient(circle at 50% 0%, var(--astro-brilho2), transparent 55%), var(--fundo);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px);
+      transition: opacity 0.4s, transform 0.4s, visibility 0.4s;
+    }
+    #como.aberto { opacity: 1; visibility: visible; transform: translateY(0); }
+    .como-conteudo { max-width: 1100px; margin: 0 auto; padding: 36px 6% 70px; }
+    .como-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    .como-topo .logo { font-size: 1.4rem; }
+    #como .fechar { position: static; }
+    .como-titulo { text-align: center; margin-bottom: 38px; }
+    .como-titulo h2 { font-size: 2.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+    .como-titulo h2 span {
+      background: linear-gradient(90deg, var(--destaque1), var(--destaque2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .como-titulo p { color: var(--texto-suave); font-size: 1.15rem; max-width: 640px; margin: 0 auto; }
+
+    .passos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+    .passo {
+      text-align: center;
+      padding: 22px 16px;
+      border-radius: 18px;
+      background: var(--card-fundo);
+      border: 1px solid var(--card-borda);
+    }
+    .passo .num {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--destaque1), var(--destaque2));
+      color: #1a1100;
+    }
+    body.artemis .passo .num { color: #070b1a; }
+    .passo h4 { color: var(--destaque2); margin-bottom: 4px; }
+    .passo p { color: var(--texto-suave); font-size: 0.95rem; }
+
+    .recursos-como {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      margin-bottom: 40px;
+    }
+    .como-card {
+      background: var(--card-fundo);
+      backdrop-filter: blur(10px);
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid var(--card-borda);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .como-card:hover,
+    .como-card.destaque {
+      transform: translateY(-6px);
+      border-color: var(--destaque2);
+      box-shadow: 0 15px 40px var(--astro-brilho2);
+    }
+    .como-card h3 { color: var(--destaque2); margin-bottom: 8px; font-size: 1.25rem; }
+    .como-card p { color: var(--texto-suave); }
+    .mini-grafico { display: flex; align-items: flex-end; gap: 8px; height: 70px; margin-top: 16px; }
+    .mini-grafico span {
+      flex: 1;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, var(--destaque1), var(--destaque2));
+    }
+    .mini-timer {
+      margin-top: 14px;
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--destaque1), var(--destaque2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .como-rodape { text-align: center; }
+    .como-rodape .enviar { width: auto; padding: 14px 44px; display: inline-block; }
+    .como-nota { margin-top: 14px; font-size: 0.88rem; color: var(--texto-suave); }
+
+    @media (max-width: 600px) {
+      .como-titulo h2 { font-size: 1.9rem; }
+    }
+
+    /* ===== Tela de cadastro / login (dentro da mesma pagina) ===== */
+    #login {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(7, 11, 26, 0.55);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s, visibility 0.35s;
+    }
+    #login.aberto { opacity: 1; visibility: visible; }
+    .login-caixa {
+      position: relative;
+      width: min(420px, 100%);
+      max-height: 100%;
+      overflow-y: auto;
+      background: var(--fundo);
+      border: 1px solid var(--card-borda);
+      border-radius: 24px;
+      padding: 34px 30px 26px;
+      box-shadow: 0 25px 70px var(--astro-brilho2);
+      transform: translateY(30px) scale(0.97);
+      transition: transform 0.35s;
+    }
+    #login.aberto .login-caixa { transform: translateY(0) scale(1); }
+
+    .fechar {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--card-borda);
+      background: var(--card-fundo);
+      color: var(--texto);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .fechar:hover { transform: rotate(90deg); }
+
+    .abas {
+      display: flex;
+      gap: 6px;
+      background: var(--card-fundo);
+      border: 1px solid var(--card-borda);
+      border-radius: 50px;
+      padding: 5px;
+      margin: 26px 0 22px;
+    }
+    .aba {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--texto-suave);
+      padding: 10px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+    .aba.ativa {
+      background: linear-gradient(90deg, var(--destaque1), var(--destaque2));
+      color: #1a1100;
+    }
+    body.artemis .aba.ativa { color: #070b1a; }
+
+    .login-caixa h2 { font-size: 1.6rem; margin-bottom: 6px; color: var(--texto); }
+    .login-caixa .sub { color: var(--texto-suave); margin-bottom: 20px; font-size: 0.98rem; }
+
+    .campo { margin-bottom: 14px; }
+    .campo label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--texto-suave);
+    }
+    .campo input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--card-borda);
+      background: var(--card-fundo);
+      color: var(--texto);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .campo input:focus {
+      border-color: var(--destaque2);
+      box-shadow: 0 0 0 3px var(--astro-brilho2);
+    }
+    .msg {
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--destaque2);
+      margin-bottom: 8px;
+    }
+    .enviar {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--destaque1), var(--destaque2));
+      color: #1a1100;
+      box-shadow: 0 0 22px var(--astro-brilho);
+      transition: transform 0.2s;
+    }
+    .enviar:hover { transform: translateY(-2px) scale(1.02); }
+    body.artemis .enviar { color: #070b1a; }
+
+    .separador { text-align: center; color: var(--texto-suave); margin: 16px 0; font-size: 0.85rem; }
+    .google {
+      width: 100%;
+      padding: 13px;
+      border-radius: 50px;
+      border: 2px solid var(--destaque2);
+      background: transparent;
+      color: var(--texto);
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .google:hover { background: var(--card-fundo); }
+    .voltar {
+      display: block;
+      margin: 18px auto 0;
+      background: none;
+      border: none;
+      color: var(--texto-suave);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .voltar:hover { color: var(--destaque2); }
+
+    .campo select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--card-borda);
+      background: var(--card-fundo);
+      color: var(--texto);
+      font-size: 1rem;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .campo select:focus {
+      border-color: var(--destaque2);
+      box-shadow: 0 0 0 3px var(--astro-brilho2);
+    }
+    .campo select option { background: var(--fundo); color: var(--texto); }
+
     /* Aviso do modo */
     #aviso {
       position: fixed;
@@ -280,7 +564,7 @@
       padding: 14px 28px;
       border-radius: 50px;
       font-weight: 700;
-      z-index: 10;
+      z-index: 30;
       opacity: 0;
       transition: transform 0.5s, opacity 0.5s;
     }
@@ -291,6 +575,8 @@
       .menu { gap: 14px; }
     }
   </style>
+  <!-- Estilos do painel (area logada) -->
+  <link rel="stylesheet" href="painel.css">
 </head>
 <body>
 
@@ -300,13 +586,13 @@
 
   <header>
     <div class="marca">
-      <span class="logo-icone"><img src="logo.png" alt="Logo Apolo Study"></span>
+      <span class="logo-icone"><img src="logo-linhas.png" alt="Logo Apolo Study"></span>
       <div class="logo">Apolo Study</div>
     </div>
     <div class="menu">
-      <a href="#metas">Metas</a>
-      <a href="#comunidade">Comunidade</a>
-      <a href="#entrar">Entrar</a>
+      <a href="#metas" data-como="metas">Metas</a>
+      <a href="#comunidade" data-como="comunidade">Comunidade</a>
+      <a href="#entrar" data-abrir="entrar" id="menu-entrar">Entrar</a>
       <button id="modo" type="button">Modo Artemis</button>
     </div>
   </header>
@@ -323,20 +609,20 @@
     <h1>Estude com <span>foco</span>,<br>brilhe com <span>parceiros</span></h1>
     <p>Organize suas metas e cronogramas de estudo e conecte-se com uma comunidade de estudantes que querem chegar longe.</p>
     <div class="botoes">
-      <a href="#entrar" class="primario">Começar agora</a>
-      <a href="#metas" class="secundario">Saiba mais</a>
+      <a href="#entrar" class="primario" data-abrir="cadastro">Começar agora</a>
+      <a href="#metas" class="secundario" data-como="topo">Saiba mais</a>
     </div>
   </section>
 
   <section class="recursos">
-    <div class="card" id="metas">
+    <div class="card clicavel" id="metas" data-como="metas">
       <div class="icone">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
       </div>
       <h3>Metas e Cronogramas</h3>
       <p>Defina objetivos, monte seu cronograma de estudos e acompanhe seu progresso dia a dia.</p>
     </div>
-    <div class="card" id="comunidade">
+    <div class="card clicavel" id="comunidade" data-como="comunidade">
       <div class="icone">
         <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/></svg>
       </div>
@@ -356,9 +642,344 @@
     <p>&copy; 2026 Apolo Study. Todos os direitos reservados.</p>
   </footer>
 
+  <!-- Tela inteira: Como funciona -->
+  <div id="como" aria-hidden="true">
+    <div class="como-conteudo">
+
+      <div class="como-topo">
+        <div class="logo">Apolo Study</div>
+        <button class="fechar" id="fechar-como" type="button" aria-label="Fechar">&times;</button>
+      </div>
+
+      <div class="como-titulo">
+        <h2>Como funciona o <span>Apolo Study</span></h2>
+        <p>Veja o que a plataforma vai oferecer para você organizar seus estudos, manter o foco e evoluir todo dia.</p>
+      </div>
+
+      <div class="passos">
+        <div class="passo">
+          <div class="num">1</div>
+          <h4>Crie sua conta</h4>
+          <p>Cadastro rápido, só com nome, e-mail e senha.</p>
+        </div>
+        <div class="passo">
+          <div class="num">2</div>
+          <h4>Defina suas metas</h4>
+          <p>Escolha o que quer alcançar e para quando.</p>
+        </div>
+        <div class="passo">
+          <div class="num">3</div>
+          <h4>Monte seu cronograma</h4>
+          <p>Distribua as matérias pelos dias da semana.</p>
+        </div>
+        <div class="passo">
+          <div class="num">4</div>
+          <h4>Estude e evolua</h4>
+          <p>Use o Pomodoro e acompanhe seu progresso nos gráficos.</p>
+        </div>
+      </div>
+
+      <div class="recursos-como">
+        <div class="como-card" id="como-metas">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+          </div>
+          <h3>Metas de estudo</h3>
+          <p>Crie metas diárias, semanais ou para uma prova específica, marque o que já cumpriu e veja o quanto falta para chegar lá.</p>
+        </div>
+
+        <div class="como-card" id="como-cronogramas">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          </div>
+          <h3>Cronogramas</h3>
+          <p>Monte sua rotina de estudos por dia e por matéria, com horários definidos, e ajuste sempre que a semana mudar.</p>
+        </div>
+
+        <div class="como-card" id="como-graficos">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>
+          </div>
+          <h3>Gráficos de progresso</h3>
+          <p>Acompanhe as horas estudadas, as metas cumpridas e a sua evolução ao longo das semanas.</p>
+          <div class="mini-grafico">
+            <span style="height: 35%"></span>
+            <span style="height: 55%"></span>
+            <span style="height: 45%"></span>
+            <span style="height: 75%"></span>
+            <span style="height: 60%"></span>
+            <span style="height: 90%"></span>
+          </div>
+        </div>
+
+        <div class="como-card" id="como-pomodoro">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+          </div>
+          <h3>Pomodoro</h3>
+          <p>Blocos de foco com pausas curtas no meio, para estudar sem cansar e render mais.</p>
+          <div class="mini-timer">25:00</div>
+        </div>
+
+        <div class="como-card" id="como-cronometro">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 14l3-3M10 2h4M12 2v5"/></svg>
+          </div>
+          <h3>Cronômetro</h3>
+          <p>Marque quanto tempo você dedicou a cada matéria e deixe o Apolo somar tudo nos seus gráficos.</p>
+        </div>
+
+        <div class="como-card" id="como-comunidade">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/></svg>
+          </div>
+          <h3>Comunidade</h3>
+          <p>Conheça outros estudantes, troque experiências e encontre parceiros para estudar juntos.</p>
+        </div>
+      </div>
+
+      <div class="como-rodape">
+        <button class="enviar" id="como-comecar" type="button">Começar agora</button>
+        <button class="voltar" id="como-voltar" type="button">&larr; Voltar ao início</button>
+        <p class="como-nota">O Apolo Study está em construção: algumas funções chegam em breve.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tela de cadastro / login -->
+  <div id="login" aria-hidden="true">
+    <div class="login-caixa" role="dialog" aria-modal="true" aria-labelledby="login-titulo">
+      <button class="fechar" id="fechar" type="button" aria-label="Fechar">&times;</button>
+
+      <div class="abas">
+        <button class="aba ativa" id="aba-cadastro" type="button">Criar conta</button>
+        <button class="aba" id="aba-entrar" type="button">Entrar</button>
+      </div>
+
+      <h2 id="login-titulo">Crie seu cadastro</h2>
+      <p class="sub" id="login-sub">Comece a organizar seus estudos e encontre parceiros.</p>
+
+      <form id="form-login" novalidate>
+        <div class="campo" id="campo-nome">
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" placeholder="Como quer ser chamado" autocomplete="name">
+        </div>
+        <div class="campo" id="campo-idade">
+          <label for="idade">Faixa etária</label>
+          <select id="idade">
+            <option value="">Selecione sua faixa etária</option>
+            <option value="menos-13">Menos de 13 anos</option>
+            <option value="13-15">13 a 15 anos</option>
+            <option value="16-17">16 a 17 anos</option>
+            <option value="18-24">18 a 24 anos</option>
+            <option value="25-34">25 a 34 anos</option>
+            <option value="35-44">35 a 44 anos</option>
+            <option value="45-mais">45 anos ou mais</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" placeholder="voce@email.com" autocomplete="email">
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password">
+        </div>
+        <p class="msg" id="msg"></p>
+        <button class="enviar" id="enviar" type="submit">Criar conta</button>
+      </form>
+
+      <div class="separador">ou</div>
+      <button class="google" id="google" type="button">Continuar com Google</button>
+      <button class="voltar" id="voltar" type="button">&larr; Voltar ao início</button>
+    </div>
+  </div>
+
+<!-- Painel (area logada - demonstracao). A logica fica no arquivo painel.js -->
+  <div id="painel" aria-hidden="true">
+    <div class="painel-topo">
+      <div class="marca">
+        <span class="logo-icone"><img src="logo-linhas.png" alt="Logo Apolo Study"></span>
+        <div class="logo">Apolo Study</div>
+      </div>
+      <div class="painel-acoes">
+        
+        <span class="quem-nome" id="quem-nome"></span>
+        <div class="avatar" id="avatar">A</div>
+        <div class="config">
+          <button class="config-botao" id="config-botao" type="button" aria-label="Configurações">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </button>
+          
+        </div>
+      </div>
+    </div>
+
+    
+
+    <div class="painel-corpo">
+      <p class="demo-aviso">Esboço do painel: a conta ainda é de teste e nada é enviado para um servidor. Seus dados ficam só neste navegador.</p>
+
+      <div class="saudacao" id="sec-inicio">
+        <div class="saudacao-texto">
+          <h2><span id="saudacao-hora">Olá</span>, <span class="grad" id="saudacao-nome">estudante</span>!</h2>
+          <p id="saudacao-frase"></p>
+          <div class="atalhos">
+            <button class="atalho principal" id="atalho-foco" type="button">Iniciar foco de 25 min</button>
+            <button class="atalho" id="atalho-cron" type="button">Ligar cronômetro</button>
+            <button class="atalho" id="atalho-metas" type="button">Ver minhas metas</button>
+          </div>
+        </div>
+        <div class="meta-dia">
+          <svg viewBox="0 0 120 120"><circle class="pomo-trilho" cx="60" cy="60" r="54"/><circle class="pomo-anel" id="meta-anel" cx="60" cy="60" r="54"/></svg>
+          <div class="meta-dia-texto"><strong id="meta-dia-min">0</strong><span id="meta-dia-sub">de 120 min hoje</span></div>
+          <select id="meta-dia-select" aria-label="Meta diária de foco">
+            <option value="30">Meta: 30 min</option>
+            <option value="60">Meta: 60 min</option>
+            <option value="90">Meta: 90 min</option>
+            <option value="120">Meta: 120 min</option>
+            <option value="180">Meta: 180 min</option>
+            <option value="240">Meta: 240 min</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong id="stat-foco">0 min</strong><span>de foco hoje</span></div>
+        <div class="stat"><strong id="stat-streak">0</strong><span>dias seguidos</span></div>
+        <div class="stat"><strong id="stat-nivel">Nível 1</strong><span id="stat-nivel-nome">Aprendiz</span></div>
+        <div class="stat"><strong id="stat-metas">0/0</strong><span>metas concluídas</span></div>
+      </div>
+
+      <div class="painel-grid">
+
+        <h2 class="secao-titulo" id="sec-estudar">Estudar</h2>
+
+        <div class="materia-barra">
+          <label for="materia-select">Estudando agora:</label>
+          <select id="materia-select"></select>
+          <form id="form-materia">
+            <input id="nova-materia" type="text" maxlength="30" placeholder="Nova matéria..." aria-label="Nova matéria">
+            <button type="submit">Adicionar</button>
+          </form>
+        </div>
+
+        <div class="pcard" id="card-pomodoro">
+          <h3>Pomodoro</h3>
+          <p class="nota">Foco de 25 minutos e pausa de 5, em ciclos.</p>
+          <div class="pomo-abas">
+            <button class="pomo-aba ativa" data-modo="foco" type="button">Foco 25</button>
+            <button class="pomo-aba" data-modo="pausa" type="button">Pausa 5</button>
+            <button class="pomo-aba" data-modo="longa" type="button">Pausa longa 15</button>
+            <button class="pomo-aba" data-modo="teste" type="button">Teste 10s</button>
+          </div>
+          <div class="pomo-relogio">
+            <svg viewBox="0 0 120 120"><circle class="pomo-trilho" cx="60" cy="60" r="54"/><circle class="pomo-anel" id="pomo-anel" cx="60" cy="60" r="54"/></svg>
+            <div class="pomo-tempo" id="pomo-tempo">25:00</div>
+          </div>
+          <div class="pomo-botoes">
+            <button id="pomo-iniciar" type="button">Iniciar</button>
+            <button id="pomo-zerar" type="button">Zerar</button>
+          </div>
+          <p class="pomo-info">Ciclos de foco nesta visita: <strong id="pomo-ciclos">0</strong></p>
+        </div>
+
+        <div class="pcard" id="card-cronometro">
+          <h3>Cronômetro</h3>
+          <p class="nota">Estude sem hora marcada e salve o tempo na matéria.</p>
+          <div class="cron-tempo" id="cron-tempo">00:00:00</div>
+          <p class="cron-materia" id="cron-materia">Matéria: Matemática</p>
+          <div class="cron-botoes">
+            <button id="cron-iniciar" type="button">Iniciar</button>
+            <button id="cron-volta" type="button">Volta</button>
+            <button id="cron-salvar" type="button">Salvar</button>
+            <button id="cron-zerar" type="button">Zerar</button>
+          </div>
+          <ol class="voltas" id="cron-voltas"></ol>
+        </div>
+
+        <div class="pcard" id="card-dicas">
+          <h3>Qual usar?</h3>
+          <p class="nota">Dois jeitos de estudar com foco.</p>
+          <ul class="dicas">
+            <li><strong>Pomodoro:</strong> 25 minutos de foco total e 5 de pausa. A cada 4 ciclos, uma pausa longa de 15.</li>
+            <li><strong>Cronômetro:</strong> para estudar sem hora marcada. Salve o tempo no final e ele entra nos seus gráficos.</li>
+            <li><strong>Matéria:</strong> escolha acima o que está estudando e o tempo é somado nela.</li>
+          </ul>
+        </div>
+
+        <h2 class="secao-titulo" id="sec-metas">Metas e rotina</h2>
+
+        <div class="pcard" id="card-metas">
+          <h3>Metas de hoje</h3>
+          <p class="nota" id="metas-texto">0 de 0 concluídas</p>
+          <div class="metas-barra-fundo"><div id="metas-barra"></div></div>
+          <ul id="metas-lista"></ul>
+          <form id="form-meta">
+            <input id="nova-meta" type="text" maxlength="80" placeholder="Adicionar uma meta..." aria-label="Nova meta">
+            <button type="submit">Adicionar</button>
+          </form>
+        </div>
+
+        <div class="pcard" id="card-cronograma">
+          <h3>Cronograma de hoje</h3>
+          <p class="nota">Exemplo de como vai ficar.</p>
+          <ul class="agenda">
+            <li><span class="hora">08:00</span><div>Matemática<small>Exercícios de funções, 45 min</small></div></li>
+            <li><span class="hora">10:00</span><div>Português<small>Leitura e resumo, 30 min</small></div></li>
+            <li><span class="hora">14:00</span><div>Redação<small>Um texto por semana, 50 min</small></div></li>
+            <li><span class="hora">19:30</span><div>Revisão geral<small>Pomodoro com os resumos do dia</small></div></li>
+          </ul>
+        </div>
+
+        <h2 class="secao-titulo" id="sec-progresso">Progresso</h2>
+
+        <div class="pcard" id="card-semana">
+          <h3>Foco na semana</h3>
+          <p class="nota">Minutos de foco em cada dia desta semana.</p>
+          <div id="semana-barras"></div>
+        </div>
+
+        <div class="pcard" id="card-materias">
+          <h3>Por matéria</h3>
+          <p class="nota">Tempo de foco nos últimos 7 dias.</p>
+          <ul id="materias-lista"></ul>
+        </div>
+
+        <div class="pcard" id="card-conquistas">
+          <h3>Conquistas</h3>
+          <p class="nota" id="conq-texto">0 de 6 desbloqueadas</p>
+          <ul id="conquistas-lista"></ul>
+        </div>
+
+        <h2 class="secao-titulo" id="sec-comunidade">Comunidade</h2>
+
+        <div class="pcard" id="card-comunidade">
+          <h3>Estudantes como você</h3>
+          <p class="nota">Em breve: parceiros de estudo, grupos e desafios.</p>
+          <div class="avatares"><span>A</span><span>M</span><span>L</span><span>J</span><span>+</span></div>
+          <button class="google" id="avisar-comunidade" type="button">Quero ser avisado</button>
+        </div>
+
+        <div class="pcard" id="card-ideias">
+          <h3>O que vem por aí</h3>
+          <p class="nota">Funções planejadas para a comunidade.</p>
+          <ul class="dicas">
+            <li><strong>Sala de foco em dupla:</strong> Pomodoro sincronizado com um parceiro de estudo.</li>
+            <li><strong>Match de parceiros:</strong> encontre quem estuda o mesmo conteúdo que você.</li>
+            <li><strong>Ranking e desafios:</strong> metas em conjunto e pontos por semana cumprida.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <div id="aviso"></div>
 
   <script>
+    /* ===== Modo Apolo / Artemis ===== */
     var botao = document.getElementById('modo');
     var aviso = document.getElementById('aviso');
     var temporizador;
@@ -375,6 +996,8 @@
     function aplicarModo(artemis, avisar) {
       document.body.classList.toggle('artemis', artemis);
       botao.textContent = artemis ? 'Modo Apolo' : 'Modo Artemis';
+      var botaoPainel = document.getElementById('modo-painel');
+      if (botaoPainel) { botaoPainel.textContent = botao.textContent; }
       if (avisar) {
         mostrarAviso(artemis ? 'Modo Artemis ativado' : 'Modo Apolo ativado');
       }
@@ -388,7 +1011,178 @@
     try {
       if (localStorage.getItem('apolo-modo') === 'artemis') { aplicarModo(true, false); }
     } catch (e) {}
+
+    /* ===== Telas (Como funciona, Cadastro/Login e Painel) ligadas ao botao Voltar do navegador ===== */
+    var painel = document.getElementById('login');
+    var telaComo = document.getElementById('como');
+    var telaPainel = document.getElementById('painel');
+    var abaCadastro = document.getElementById('aba-cadastro');
+    var abaEntrar = document.getElementById('aba-entrar');
+    var titulo = document.getElementById('login-titulo');
+    var sub = document.getElementById('login-sub');
+    var campoNome = document.getElementById('campo-nome');
+    var campoIdade = document.getElementById('campo-idade');
+    var inputIdade = document.getElementById('idade');
+    var inputNome = document.getElementById('nome');
+    var inputEmail = document.getElementById('email');
+    var inputSenha = document.getElementById('senha');
+    var botaoEnviar = document.getElementById('enviar');
+    var msg = document.getElementById('msg');
+    var form = document.getElementById('form-login');
+    var modoLogin = 'cadastro';
+    var telaAtual = null;
+    var sessao = null;
+
+    function trocarAba(qual) {
+      modoLogin = qual;
+      var cadastro = (qual === 'cadastro');
+      abaCadastro.classList.toggle('ativa', cadastro);
+      abaEntrar.classList.toggle('ativa', !cadastro);
+      campoNome.style.display = cadastro ? 'block' : 'none';
+      campoIdade.style.display = cadastro ? 'block' : 'none';
+      titulo.textContent = cadastro ? 'Crie seu cadastro' : 'Bem-vindo de volta';
+      sub.textContent = cadastro
+        ? 'Comece a organizar seus estudos e encontre parceiros.'
+        : 'Entre para continuar seus estudos.';
+      botaoEnviar.textContent = cadastro ? 'Criar conta' : 'Entrar';
+      inputSenha.setAttribute('autocomplete', cadastro ? 'new-password' : 'current-password');
+      msg.textContent = '';
+    }
+
+    function rolarPara(alvo) {
+      var el = document.getElementById('como-' + alvo);
+      if (!el) { return; }
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('destaque');
+      setTimeout(function () { el.classList.remove('destaque'); }, 1800);
+    }
+
+    /* Mostra ou esconde as telas (nao mexe no historico) */
+    function aplicarTela(tela, extra) {
+      if (tela === 'painel' && !sessao) { tela = null; }
+      telaAtual = tela;
+      var comoAberta = (tela === 'como');
+      var loginAberto = (tela === 'login');
+      var painelAberto = (tela === 'painel');
+
+      telaComo.classList.toggle('aberto', comoAberta);
+      telaComo.setAttribute('aria-hidden', comoAberta ? 'false' : 'true');
+      painel.classList.toggle('aberto', loginAberto);
+      painel.setAttribute('aria-hidden', loginAberto ? 'false' : 'true');
+      telaPainel.classList.toggle('aberto', painelAberto);
+      telaPainel.setAttribute('aria-hidden', painelAberto ? 'false' : 'true');
+      document.body.style.overflow = tela ? 'hidden' : '';
+
+      if (painelAberto && typeof montarPainel === 'function') { montarPainel(); }
+      if (comoAberta) {
+        telaComo.scrollTop = 0;
+        if (extra && extra !== 'topo') {
+          setTimeout(function () { rolarPara(extra); }, 450);
+        }
+      }
+      if (loginAberto) {
+        trocarAba(extra === 'entrar' ? 'entrar' : 'cadastro');
+        setTimeout(function () {
+          (modoLogin === 'cadastro' ? inputNome : inputEmail).focus();
+        }, 300);
+      }
+    }
+
+    /* Abre uma tela e registra no historico do navegador */
+    function irPara(tela, extra) {
+      var estado = { tela: tela, extra: extra };
+      try {
+        if (history.state && history.state.tela) {
+          history.replaceState(estado, '', '#' + tela);
+        } else {
+          history.pushState(estado, '', '#' + tela);
+        }
+      } catch (e) {}
+      aplicarTela(tela, extra);
+    }
+
+    function voltarInicio() {
+      if (history.state && history.state.tela) {
+        history.back();
+      } else {
+        aplicarTela(null);
+      }
+    }
+
+    window.addEventListener('popstate', function (e) {
+      var s = e.state;
+      if (s && s.tela) { aplicarTela(s.tela, s.extra); } else { aplicarTela(null); }
+    });
+
+    var gatilhos = document.querySelectorAll('[data-abrir]');
+    for (var i = 0; i < gatilhos.length; i++) {
+      gatilhos[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        if (sessao) { irPara('painel'); } else { irPara('login', this.getAttribute('data-abrir')); }
+      });
+    }
+
+    var gatilhosComo = document.querySelectorAll('[data-como]');
+    for (var j = 0; j < gatilhosComo.length; j++) {
+      gatilhosComo[j].addEventListener('click', function (e) {
+        e.preventDefault();
+        irPara('como', this.getAttribute('data-como'));
+      });
+    }
+
+    document.getElementById('fechar').addEventListener('click', voltarInicio);
+    document.getElementById('voltar').addEventListener('click', voltarInicio);
+    document.getElementById('fechar-como').addEventListener('click', voltarInicio);
+    document.getElementById('como-voltar').addEventListener('click', voltarInicio);
+    painel.addEventListener('click', function (e) {
+      if (e.target === painel) { voltarInicio(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && telaAtual && telaAtual !== 'painel') { voltarInicio(); }
+    });
+
+    document.getElementById('como-comecar').addEventListener('click', function () {
+      irPara(sessao ? 'painel' : 'login', 'cadastro');
+    });
+
+    abaCadastro.addEventListener('click', function () { trocarAba('cadastro'); });
+    abaEntrar.addEventListener('click', function () { trocarAba('entrar'); });
+
+    document.getElementById('google').addEventListener('click', function () {
+      mostrarAviso('Login com Google em breve');
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nome = inputNome.value.trim();
+      var email = inputEmail.value.trim();
+      var senha = inputSenha.value;
+
+      if (modoLogin === 'cadastro' && nome === '') {
+        msg.textContent = 'Digite seu nome.'; return;
+      }
+      if (modoLogin === 'cadastro' && inputIdade.value === '') {
+        msg.textContent = 'Selecione sua faixa etária.'; return;
+      }
+      if (email.indexOf('@') < 1 || email.indexOf('.') < 0) {
+        msg.textContent = 'Digite um e-mail válido.'; return;
+      }
+      if (senha.length < 6) {
+        msg.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return;
+      }
+
+      msg.textContent = '';
+      if (typeof entrarNoPainel === 'function') {
+        mostrarAviso(modoLogin === 'cadastro' ? 'Bem-vindo ao Apolo Study!' : 'Que bom te ver de volta!');
+        entrarNoPainel(nome, email);
+      } else {
+        mostrarAviso('Falta o arquivo painel.js na pasta do projeto.');
+      }
+    });
   </script>
+
+  <!-- Logica do painel (area logada) -->
+  <script src="painel.js"></script>
 
 </body>
 </html>

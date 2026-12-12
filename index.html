@@ -784,7 +784,7 @@
         </div>
         <div class="campo">
           <label for="senha">Senha</label>
-          <input id="senha" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password">
+          <input id="senha" type="password" placeholder="Mínimo de 8 caracteres" autocomplete="new-password">
         </div>
         <p class="msg" id="msg"></p>
         <button class="enviar" id="enviar" type="submit">Criar conta</button>
@@ -819,7 +819,7 @@
     
 
     <div class="painel-corpo">
-      <p class="demo-aviso">Esboço do painel: a conta ainda é de teste e nada é enviado para um servidor. Seus dados ficam só neste navegador.</p>
+      <p class="demo-aviso">Sua conta já é de verdade, mas por enquanto metas, notas e estudos ficam só neste navegador. Em breve eles vão para a nuvem.</p>
 
       <div class="saudacao" id="sec-inicio">
         <div class="saudacao-texto">
@@ -1167,22 +1167,28 @@
       if (email.indexOf('@') < 1 || email.indexOf('.') < 0) {
         msg.textContent = 'Digite um e-mail válido.'; return;
       }
-      if (senha.length < 6) {
-        msg.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return;
+      if (senha.length < 8) {
+        msg.textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return;
       }
 
       msg.textContent = '';
-      if (typeof entrarNoPainel === 'function') {
-        mostrarAviso(modoLogin === 'cadastro' ? 'Bem-vindo ao Apolo Study!' : 'Que bom te ver de volta!');
-        entrarNoPainel(nome, email);
+      if (typeof contaEnviar === 'function') {
+        contaEnviar(modoLogin, nome, email, senha, inputIdade.value);
       } else {
-        mostrarAviso('Falta o arquivo painel.js na pasta do projeto.');
+        msg.textContent = 'Não foi possível conectar ao servidor. Confira a internet e o arquivo conta.js.';
       }
     });
   </script>
 
+  <!-- Biblioteca do Supabase (cadastro, login e banco de dados) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <!-- Logica do painel (area logada) -->
   <script src="painel.js"></script>
+  <!-- Marcadores e quadro das notas (precisa vir depois do painel.js) -->
+  <script src="marcadores.js"></script>
+  <!-- Conta de verdade com o Supabase (precisa vir por ultimo) -->
+  <script src="conta.js"></script>
 
 </body>
 </html>

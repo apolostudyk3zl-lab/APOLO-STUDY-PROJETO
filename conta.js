@@ -4,11 +4,18 @@
 (function () {
   var SUPABASE_URL = 'https://pcokworapkmqdzhpgydg.supabase.co';
   var SUPABASE_CHAVE = 'sb_publishable_ibIWjQkUtsrGB_n3AXpN5w_QU9daqYP';
+  /* Endereco do site publicado: para onde o link do e-mail leva a pessoa (troque quando tiver o dominio proprio) */
+  var SITE_PUBLICO = 'https://apolostudyk3zl-lab.github.io/APOLO-STUDY-PROJETO/';
 
   if (typeof supabase === 'undefined' || !supabase.createClient) {
     console.warn('O Supabase nao carregou. Confira a internet e o index.html.');
     return;
   }
+
+  /* A pessoa chegou por um link de e-mail? O Supabase deixa os dados no endereco da pagina. */
+  var enderecoAuth = (location.hash + '&' + location.search).toLowerCase();
+  var veioDoEmail = enderecoAuth.indexOf('access_token') >= 0 || enderecoAuth.indexOf('type=signup') >= 0 || enderecoAuth.indexOf('type=magiclink') >= 0;
+  var linkRuim = enderecoAuth.indexOf('error_code=') >= 0 || enderecoAuth.indexOf('error=access_denied') >= 0;
 
   var cliente = supabase.createClient(SUPABASE_URL, SUPABASE_CHAVE);
   window.apoloCliente = cliente; /* usado nos proximos passos (notas, estudo, metas) */
@@ -47,7 +54,7 @@
     msg.textContent = '';
     ocupado(true);
     var promessa = modo === 'cadastro'
-      ? cliente.auth.signUp({ email: email, password: senha, options: { data: { nome: nome, faixa_etaria: faixa } } })
+      ? cliente.auth.signUp({ email: email, password: senha, options: { data: { nome: nome, faixa_etaria: faixa }, emailRedirectTo: SITE_PUBLICO } })
       : cliente.auth.signInWithPassword({ email: email, password: senha });
     promessa.then(function (r) {
       ocupado(false);
@@ -83,11 +90,26 @@
     if (telaAtual === 'painel') { aplicarTela(null); }
   }
 
+  /* Link do e-mail vencido ou ja usado: explica e leva para a tela de entrar */
+  if (linkRuim) {
+    history.replaceState(null, '', location.pathname);
+    setTimeout(function () {
+      irPara('login', 'entrar');
+      msg.textContent = 'Esse link expirou ou já foi usado. Se você já confirmou o e-mail, é só entrar aqui.';
+    }, 400);
+  }
+
   /* Ao abrir o site: confere se existe uma sessao real guardada */
   cliente.auth.getSession().then(function (r) {
     var s = r && r.data ? r.data.session : null;
     if (!s) { encerrarLocal(); return; }
     buscarNome(s.user, function (nome) {
+      if (veioDoEmail) {
+        veioDoEmail = false;
+        mostrarAviso('E-mail confirmado! Bem-vindo ao Apolo Study.');
+        entrarNoPainel(nome, s.user.email);
+        return;
+      }
       var mudou = !sessao || sessao.nome !== nome;
       sessao = { nome: nome, email: s.user.email };
       try { localStorage.setItem('apolo-sessao', JSON.stringify(sessao)); } catch (e) {}

@@ -1021,6 +1021,28 @@ body.artemis .cor-roxo { background: #3f2f66; color: #ebe1ff; }
 body.artemis .cor-cinza { background: #3a3d46; color: #eceef5; }
 .cor-bolinha.cor-padrao { background: var(--fundo); }
 
+/* ----- Ver senha e Meu perfil ----- */
+.senha-caixa { position: relative; }
+.senha-caixa input { padding-right: 92px; }
+.ver-senha {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 12px;
+  border: none;
+  border-radius: 50px;
+  background: var(--card-borda);
+  color: var(--texto);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ver-senha:hover { background: var(--destaque2); color: #1a1100; }
+.perfil-caixa { width: min(420px, 100%); }
+.perfil-email { margin: 10px 0 4px; font-size: 0.9rem; color: var(--texto-suave); word-break: break-all; }
+.perfil-sub { margin: 14px 0 10px; font-size: 1.05rem; color: var(--destaque2); }
+
 /* ----- Janela de confirmacao ----- */
 .dialogo { z-index: 14; }
 .dialogo-caixa {

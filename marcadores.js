@@ -384,6 +384,7 @@
   function restaurarNota(item) {
     var nota = item.nota;
     if (nota.marcador && marcadores.indexOf(nota.marcador) < 0) { nota.marcador = ''; }
+    nota.atualizado = Date.now();
     notas.unshift(nota);
     lixeira = lixeira.filter(function (x) { return x !== item; });
     salvarLixeira();

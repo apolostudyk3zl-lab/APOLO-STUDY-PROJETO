@@ -1021,6 +1021,58 @@ body.artemis .cor-roxo { background: #3f2f66; color: #ebe1ff; }
 body.artemis .cor-cinza { background: #3a3d46; color: #eceef5; }
 .cor-bolinha.cor-padrao { background: var(--fundo); }
 
+/* ----- Metas concluidas (tela Metas) ----- */
+#concluidas-lista { max-height: 340px; overflow-y: auto; }
+.concluidas-dia { margin: 14px 0 6px; font-size: 0.85rem; color: var(--destaque2); }
+.concluidas-itens { list-style: none; }
+.concluidas-itens li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--card-borda);
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+.concluidas-itens button {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--card-borda);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.concluidas-itens button:hover { border-color: var(--destaque2); }
+
+/* ----- Estado da nuvem (menu da bolinha) ----- */
+#nuvem-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--card-fundo);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+#nuvem-status:empty { display: none; }
+#nuvem-status::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #2e9e5b;
+}
+#nuvem-status[data-estado="carregando"]::before { background: var(--destaque2); }
+#nuvem-status[data-estado="erro"]::before { background: #d64545; }
+
 /* ----- Ver senha e Meu perfil ----- */
 .senha-caixa { position: relative; }
 .senha-caixa input { padding-right: 92px; }
